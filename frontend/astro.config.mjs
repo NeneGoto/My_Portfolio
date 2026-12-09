@@ -115,10 +115,10 @@ function redirectionVercel() {
           await writeFile(
             page,
             `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Le portfolio a déménagé</title>` +
-              `<link rel="canonical" href="${cible}"><meta name="robots" content="noindex">` +
-              `<meta http-equiv="refresh" content="0;url=${cible}">` +
-              `<script>location.replace(${JSON.stringify(cible)} + location.search + location.hash)</script></head>` +
-              `<body><p>Le portfolio a déménagé : <a href="${cible}">${cible}</a></p></body></html>`,
+            `<link rel="canonical" href="${cible}"><meta name="robots" content="noindex">` +
+            `<meta http-equiv="refresh" content="0;url=${cible}">` +
+            `<script>location.replace(${JSON.stringify(cible)} + location.search + location.hash)</script></head>` +
+            `<body><p>Le portfolio a déménagé : <a href="${cible}">${cible}</a></p></body></html>`,
           );
         }
         await writeFile(
