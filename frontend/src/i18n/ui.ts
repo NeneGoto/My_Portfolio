@@ -220,6 +220,7 @@ export const ui = {
     niveau2: { fr: 'Niveau 2', en: 'Level 2' },
     niveau2Etat: { fr: 'en cours · 2e année', en: 'in progress · year 2' },
     preuves: { fr: 'Preuves', en: 'Evidence' },
+    note: { fr: 'les 6 compétences du BUT', en: 'the 6 skills of the BUT' },
     outils: { fr: 'Boîte à outils', en: 'Toolbox' },
     outilsIntro: {
       fr: "Les langages et outils que j'ai utilisés dans au moins un projet.",
@@ -272,6 +273,8 @@ export const ui = {
     email: { fr: 'Votre e-mail', en: 'Your email' },
     message: { fr: 'Votre message', en: 'Your message' },
     envoyer: { fr: 'Envoyer', en: 'Send' },
+    envoyerMessage: { fr: 'Envoyer le message', en: 'Send a message' },
+    noteAvatar: { fr: 'Écrivez-moi !', en: 'Write to me!' },
     noteEnvoi: {
       fr: 'Le bouton ouvre votre messagerie avec le message prêt à partir. Rien n’est enregistré sur ce site.',
       en: 'The button opens your email app with the message ready to send. Nothing is stored on this site.',

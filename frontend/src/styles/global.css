@@ -140,6 +140,8 @@
     --f-main: var(--police-caveat), 'Segoe Print', 'Bradley Hand', cursive;
     --feutre: oklch(51% 0.19 27);
     --scotch: oklch(62% 0.16 250 / 0.82);
+    /* feuille de papier (compétences, contact) : gris chaud, plus sombre dans le thème Sombre */
+    --papier: oklch(93.8% 0.004 85);
 
     --f-titre: var(--police-bricolage);
     --f-texte: var(--police-bricolage);
@@ -176,6 +178,7 @@
     --accent-2: oklch(74% 0.12 230);
     --ombre: 0 1px 2px oklch(5% 0 0 / 0.5), 0 18px 40px -16px oklch(3% 0 0 / 0.85);
     --feutre: oklch(75% 0.14 25);
+    --papier: oklch(25.5% 0.005 285);
 
     --f-titre: var(--police-nunito);
     --f-texte: var(--police-nunito);

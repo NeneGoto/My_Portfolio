@@ -1,0 +1,57 @@
+---
+/**
+ * Une feuille de papier (grain léger, bords un peu irréguliers) tenue par un morceau de
+ * scotch bleu. Sert aux compétences et au formulaire de contact.
+ * Les bords sont calculés une fois à la construction (même « déchirure » à chaque visite).
+ */
+interface Props {
+  class?: string;
+  /** Change la forme des bords d'une feuille à l'autre. */
+  graine?: number;
+}
+const { class: classe, graine = 1 } = Astro.props;
+
+// Petit générateur pseudo-aléatoire : les bords bougent de 0 à 3 px.
+let s = graine * 9301 + 49297;
+const hasard = () => ((s = (s * 9301 + 49297) % 233280) / 233280) * 3;
+const n = 18;
+const cote = (x: (d: number) => string) => Array.from({ length: n + 1 }, (_, i) => `${x(hasard())} ${((i / n) * 100).toFixed(2)}%`);
+const droite = cote((d) => `calc(100% - ${d.toFixed(1)}px)`);
+const gauche = cote((d) => `${d.toFixed(1)}px`).reverse();
+const bords = `polygon(${[...droite, ...gauche].join(', ')})`;
+---
+
+<div class:list={['feuille', classe]}>
+  <span class="feuille__scotch" aria-hidden="true"></span>
+  <div class="feuille__papier" style={`--bords: ${bords}`}>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .feuille {
+    position: relative;
+    /* l'ombre suit la forme découpée du papier */
+    filter: drop-shadow(0 1px 1px oklch(20% 0 0 / 0.12)) drop-shadow(0 12px 22px oklch(20% 0 0 / 0.12));
+  }
+  .feuille__papier {
+    padding: clamp(2.2rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.25rem);
+    clip-path: var(--bords);
+    color: var(--encre);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .45 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+      var(--papier);
+  }
+  /* Le scotch : bleu, un peu de travers, bords déchirés */
+  .feuille__scotch {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: -0.75rem;
+    inset-inline-start: calc(50% - 4.25rem);
+    inline-size: 8.5rem;
+    block-size: 1.9rem;
+    background: var(--scotch);
+    transform: rotate(-2deg);
+    clip-path: polygon(0 10%, 3% 0, 97% 6%, 100% 18%, 98% 42%, 100% 68%, 97% 100%, 2% 92%, 0 72%, 2% 48%);
+  }
+</style>
