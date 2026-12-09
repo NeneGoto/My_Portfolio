@@ -1,0 +1,130 @@
+---
+/**
+ * Entoure un élément d'un trait de feutre tracé à la main, avec une petite note
+ * manuscrite et une flèche qui pointe vers lui. Purement décoratif (aria-hidden) :
+ * la note ne fait que répéter ce que dit déjà l'élément entouré.
+ * Le trait se dessine une fois au chargement (pas d'animation si l'on préfère moins de mouvement).
+ */
+interface Props {
+  note?: string;
+  /** Délai avant de tracer (s). */
+  delai?: number;
+}
+const { note, delai = 1 } = Astro.props;
+---
+
+<span class="entoure" style={`--delai-trait: ${delai}s`}>
+  <slot />
+  <svg class="entoure__ovale" viewBox="0 0 220 64" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      pathLength="1"
+      d="M30 9C70 3 150 2 191 9c22 4 26 16 22 27-5 13-40 22-96 23C62 60 17 55 8 41 0 27 20 15 52 10c22-3 48-4 70-3"
+    />
+  </svg>
+  {
+    note && (
+      <span class="entoure__note" aria-hidden="true">
+        <svg class="entoure__fleche" viewBox="0 0 54 44">
+          <path pathLength="1" d="M50 40C41 40 22 35 13 12" />
+          <path pathLength="1" d="M5 19 12.5 9.5 22.5 15" />
+        </svg>
+        <span class="entoure__texte">{note}</span>
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .entoure {
+    position: relative;
+    display: inline-flex;
+  }
+  .entoure__ovale {
+    --deborde: 0.45rem;
+    position: absolute;
+    inset: -0.55rem calc(-1 * var(--deborde));
+    inline-size: calc(100% + 2 * var(--deborde));
+    block-size: calc(100% + 1.1rem);
+    overflow: visible;
+    fill: none;
+    stroke: var(--feutre);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+  @media (min-width: 40em) {
+    .entoure__ovale {
+      --deborde: 0.8rem;
+    }
+  }
+  .entoure__note {
+    position: absolute;
+    inset-block-start: calc(100% + 0.35rem);
+    inset-inline-start: 38%;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.1rem;
+    white-space: nowrap;
+    color: var(--feutre);
+    pointer-events: none;
+  }
+  .entoure__fleche {
+    flex: none;
+    inline-size: 2.4rem;
+    block-size: 2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .entoure__texte {
+    font-family: var(--f-main);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1;
+    transform: rotate(-3deg) translateY(0.25rem);
+  }
+
+  /* Tracé : l'ovale, puis la flèche, puis le texte apparaît. */
+  @media (prefers-reduced-motion: no-preference) {
+    .entoure__ovale path,
+    .entoure__fleche path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: entoure-trace 0.7s cubic-bezier(0.5, 0, 0.25, 1) var(--delai-trait) both;
+    }
+    .entoure__fleche path {
+      animation-duration: 0.35s;
+      animation-delay: calc(var(--delai-trait) + 0.6s);
+    }
+    .entoure__fleche path + path {
+      animation-delay: calc(var(--delai-trait) + 0.9s);
+      animation-duration: 0.2s;
+    }
+    .entoure__texte {
+      opacity: 0;
+      animation: entoure-apparait 0.4s ease-out calc(var(--delai-trait) + 1s) forwards;
+    }
+  }
+  @keyframes entoure-trace {
+    /* invisible avant de commencer : le bout arrondi du trait ferait un point */
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    1% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+  @keyframes entoure-apparait {
+    to {
+      opacity: 1;
+    }
+  }
+</style>

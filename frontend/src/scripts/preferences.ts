@@ -7,6 +7,8 @@
 export const THEMES = ['bleu', 'sombre', 'clair', 'vert'] as const;
 export type Theme = (typeof THEMES)[number];
 export type Lecture = 'simple' | 'technique';
+/** Ce que le visiteur peut choisir : un thème, ou « auto » (suivre l'appareil). */
+export type ChoixTheme = Theme | 'auto';
 
 const racine = document.documentElement;
 
@@ -33,6 +35,18 @@ const POLICES: Record<Theme, { variable: string; graisse: number }[]> = {
 };
 
 const moinsDeMouvement = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Thème de l'appareil : Sombre s'il est en mode sombre, Bleu sinon. */
+const themeSysteme = (): Theme => (matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'bleu');
+const estAuto = () => racine.hasAttribute('data-auto');
+
+function oublier(cle: string) {
+  try {
+    localStorage.removeItem(cle);
+  } catch {
+    /* rien à oublier */
+  }
+}
 
 function memoriser(cle: string, valeur: string) {
   try {
@@ -66,8 +80,9 @@ export function chargerPolices(theme: Theme): Promise<unknown> {
 function refleterTheme(theme: Theme) {
   racine.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', COULEUR_BARRE[theme]);
+  const auto = estAuto();
   for (const b of document.querySelectorAll<HTMLElement>('[data-choix-theme]')) {
-    b.setAttribute('aria-pressed', String(b.dataset.choixTheme === theme));
+    b.setAttribute('aria-pressed', String(auto ? b.dataset.choixTheme === 'auto' : b.dataset.choixTheme === theme));
   }
 }
 
@@ -83,10 +98,18 @@ type DocAvecTransition = Document & {
 };
 
 /** Change de thème. La nouvelle ambiance s'ouvre en cercle depuis le point cliqué. */
-export async function changerTheme(theme: Theme, origine?: { x: number; y: number }) {
-  if (theme === themeActuel()) return;
+export async function changerTheme(choix: ChoixTheme, origine?: { x: number; y: number }) {
+  const theme = choix === 'auto' ? themeSysteme() : choix;
+  if (choix === 'auto') {
+    oublier('theme');
+    racine.setAttribute('data-auto', '');
+  } else {
+    memoriser('theme', choix);
+    racine.removeAttribute('data-auto');
+  }
+  // Même thème (ex. « Auto » alors qu'on est déjà en Bleu le jour) : seul le bouton entouré change.
+  if (theme === themeActuel()) return refleterTheme(theme);
   await chargerPolices(theme);
-  memoriser('theme', theme);
 
   const doc = document as DocAvecTransition;
   const appliquer = () => {
@@ -129,15 +152,21 @@ export function initialiserPreferences() {
     if (!cible) return;
     if (cible.dataset.choixTheme) {
       const r = cible.getBoundingClientRect();
-      void changerTheme(cible.dataset.choixTheme as Theme, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      void changerTheme(cible.dataset.choixTheme as ChoixTheme, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
     } else if (cible.dataset.choixLecture) {
       changerLecture(cible.dataset.choixLecture as Lecture);
     }
   });
 
+  // En mode « Auto », on suit l'appareil s'il passe en mode sombre (ou clair) pendant la visite.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (estAuto()) void changerTheme('auto');
+  });
+
   // Dès que le pointeur approche d'un thème, on prépare ses polices.
   for (const b of document.querySelectorAll<HTMLElement>('[data-choix-theme]')) {
-    const preparer = () => void chargerPolices(b.dataset.choixTheme as Theme);
+    const choix = b.dataset.choixTheme as ChoixTheme;
+    const preparer = () => void chargerPolices(choix === 'auto' ? themeSysteme() : choix);
     b.addEventListener('pointerenter', preparer, { once: true });
     b.addEventListener('focus', preparer, { once: true });
   }

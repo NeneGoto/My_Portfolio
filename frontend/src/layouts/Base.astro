@@ -52,6 +52,7 @@ const variables = [
   '--police-jetbrains',
   '--police-raleway',
   '--police-yanone',
+  '--police-caveat',
 ] as const;
 const fichier = (v: (typeof variables)[number]) =>
   fontData[v]?.find((f) => f.subset === 'latin' && f.style === 'normal')?.src[0]?.url ?? '';
@@ -97,7 +98,10 @@ const regles = JSON.stringify({
           if (T.indexOf(t) < 0) t = localStorage.getItem('theme');
           if (n !== 'simple' && n !== 'technique') n = localStorage.getItem('lecture');
         } catch (e) {}
-        if (T.indexOf(t) < 0) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'bleu';
+        if (T.indexOf(t) < 0) {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'bleu';
+          d.dataset.auto = '';
+        }
         d.dataset.theme = t;
         d.dataset.lecture = n === 'technique' ? 'technique' : 'simple';
         d.classList.add('js');

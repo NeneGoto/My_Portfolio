@@ -153,6 +153,8 @@ export default defineConfig({
     // Thème « Vert » : titres larges et affirmés
     police('Syne', '--police-syne', '500 800', ['Arial', 'sans-serif']),
     police('DM Sans', '--police-dmsans', '300 800', ['Arial', 'sans-serif']),
+    // Écriture à la main (annotations au feutre)
+    police('Caveat', '--police-caveat', '500 700', ['Segoe Print', 'Bradley Hand', 'cursive']),
     // Chasse fixe (code)
     police('JetBrains Mono', '--police-jetbrains', '300 800', ['Courier New', 'monospace']),
     // CV : les deux polices de mon CV de stage

@@ -62,6 +62,10 @@ export const ui = {
   },
 
   themes: {
+    auto: {
+      nom: { fr: 'Auto', en: 'Auto' },
+      note: { fr: "comme l'appareil", en: 'like your device' },
+    },
     bleu: {
       nom: { fr: 'Bleu', en: 'Blue' },
       note: { fr: 'Bleu clair et blanc', en: 'Light blue and white' },
@@ -107,6 +111,7 @@ export const ui = {
     jours: { fr: 'jours', en: 'days' },
     voirProjets: { fr: 'Voir mes projets', en: 'See my projects' },
     telechargerCv: { fr: 'Télécharger mon CV', en: 'Download my CV' },
+    notePresse: { fr: 'Pas le temps ? Tout est là', en: "No time? It's all here" },
     contacter: { fr: 'Me contacter', en: 'Contact me' },
     portraitAlt: {
       fr: 'Portrait de Mamadou Bailo Barry',
