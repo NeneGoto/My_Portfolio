@@ -167,12 +167,13 @@ Logos : Skill Icons (https://github.com/tandpfun/skill-icons, MIT, licence copi�
 Train 3D du parcours : « Tangara Sydney Trains T set » par TheOminousDuck
 (https://sketchfab.com/3d-models/07d7a69ffb544ec48442ae3448ee6f1f), licence CC BY 4.0, modifié
 (voiture de tête seule, livrée aux couleurs du thème, éclairage, rendu Blender : voir `blender/train/`).
-Le crédit est aussi dans le pied de page du site.
+Le crédit est aussi sur le site, en bas de la fiche « Ce portfolio » (/projets/portfolio/).
 
 Kangourou 3D : « baby kangaroo 3d model » par rt699448
 (https://sketchfab.com/3d-models/baby-kangaroo-3d-model-0048d4fce4884357917dc8d3f2bfe684), licence CC BY 4.0,
 modifié (patte levée, rendu Blender : voir `blender/kangourou/`). Sa licence demande de citer l'auteur
-là où le modèle est montré : le crédit reste donc aussi dans le pied de page du site.
+là où le modèle est montré : le crédit est donc aussi sur le site, en bas de la fiche « Ce portfolio »
+(/projets/portfolio/). Le pied de page ne garde que le copyright.
 
 ## Ancienne adresse (Vercel)
 

@@ -2,7 +2,7 @@
 /**
  * Pied de page, comme celui de Yaroslav Lebedenko : une seule ligne.
  * « © année · Fait avec ❤ par Mamadou Bailo Barry 🚀 » ; le nom (avec la fusée) remonte en haut.
- * En dessous, en petit : le crédit du kangourou 3D (exigé par sa licence CC BY 4.0).
+ * Les crédits des modèles 3D (kangourou, train) sont sur la fiche « Ce portfolio » et dans le README.
  */
 import { ui } from '@/i18n/ui';
 import type { Langue } from '@/i18n';
@@ -28,11 +28,6 @@ const fusee = Object.values(
         {profil.nomComplet}
         <Fragment set:html={fusee} />
       </button>
-    </p>
-    <p class="pied__credits">
-      {ui.pied.main[l][0]}<a href="https://sketchfab.com/3d-models/baby-kangaroo-3d-model-0048d4fce4884357917dc8d3f2bfe684">« baby kangaroo 3d model »</a>{ui.pied.main[l][1]}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{ui.pied.main[l][2]}
-      <br />
-      {ui.pied.train[l][0]}<a href="https://sketchfab.com/3d-models/07d7a69ffb544ec48442ae3448ee6f1f">« Tangara Sydney Trains T set »</a>{ui.pied.train[l][1]}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{ui.pied.train[l][2]}
     </p>
   </div>
 </footer>
@@ -81,18 +76,5 @@ const fusee = Object.values(
     block-size: 1.5em;
     margin-inline-start: 3px;
     fill: currentColor;
-  }
-  .pied__credits {
-    margin: 0.25rem auto 0;
-    max-inline-size: 60rem;
-    font-size: 0.75rem;
-    line-height: 1.5;
-    text-align: center;
-    color: var(--encre-2);
-  }
-  @media print {
-    .pied__credits {
-      display: none;
-    }
   }
 </style>

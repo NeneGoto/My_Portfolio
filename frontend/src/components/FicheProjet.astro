@@ -192,6 +192,20 @@ const realisationsTitre = p.collectif
             </section>
           )
         }
+
+        {
+          /* Les modèles 3D du site sont sous licence CC BY 4.0 : leurs auteurs sont cités ici. */
+          p.slug === 'portfolio' && (
+            <section class="bloc credits" aria-labelledby="titre-credits">
+              <h2 class="etiquette" id="titre-credits">
+                {ui.credits.titre[l]}
+              </h2>
+              {/* sur une seule ligne : sinon une espace s'ajoute avant les virgules */}
+              <p>{ui.credits.main[l][0]}<a href="https://sketchfab.com/3d-models/baby-kangaroo-3d-model-0048d4fce4884357917dc8d3f2bfe684">« baby kangaroo 3d model »</a>{ui.credits.main[l][1]}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{ui.credits.main[l][2]}</p>
+              <p>{ui.credits.train[l][0]}<a href="https://sketchfab.com/3d-models/07d7a69ffb544ec48442ae3448ee6f1f">« Tangara Sydney Trains T set »</a>{ui.credits.train[l][1]}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{ui.credits.train[l][2]}</p>
+            </section>
+          )
+        }
       </div>
     </div>
 
@@ -481,6 +495,21 @@ const realisationsTitre = p.collectif
     font-size: 0.8125rem;
     font-weight: 700;
     color: var(--accent-encre);
+  }
+  .credits {
+    display: grid;
+    gap: 0.35rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--trait);
+    font-size: var(--t-s);
+    line-height: 1.5;
+    color: var(--encre-2);
+  }
+  .credits .etiquette {
+    margin-block-end: 0.25rem;
+  }
+  .credits p {
+    margin: 0;
   }
   .bloc--appris {
     padding: clamp(1.25rem, 3vw, 2rem);

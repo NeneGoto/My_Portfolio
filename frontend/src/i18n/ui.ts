@@ -299,11 +299,9 @@ export const ui = {
     },
   },
 
-  pied: {
-    colophon: {
-      fr: 'Site statique construit avec Astro, TypeScript et du CSS natif. Aucun cookie, aucun traceur.',
-      en: 'Static site built with Astro, TypeScript and native CSS. No cookies, no trackers.',
-    },
+  /** Crédits des modèles 3D (licence CC BY 4.0) : affichés sur la fiche « Ce portfolio ». */
+  credits: {
+    titre: { fr: 'Crédits', en: 'Credits' },
     main: {
       fr: ['Kangourou 3D : ', ' par rt699448, licence ', ', modifié (patte levée, rendu Blender).'],
       en: ['3D kangaroo: ', ' by rt699448, licence ', ', modified (raised paw, Blender render).'],
@@ -311,6 +309,13 @@ export const ui = {
     train: {
       fr: ['Train 3D : ', ' par TheOminousDuck, licence ', ', modifié (repeint, rendu Blender).'],
       en: ['3D train: ', ' by TheOminousDuck, licence ', ', modified (repainted, Blender render).'],
+    },
+  },
+
+  pied: {
+    colophon: {
+      fr: 'Site statique construit avec Astro, TypeScript et du CSS natif. Aucun cookie, aucun traceur.',
+      en: 'Static site built with Astro, TypeScript and native CSS. No cookies, no trackers.',
     },
     faitAvec: { fr: 'Fait avec', en: 'Made with' },
     par: { fr: 'par', en: 'by' },
